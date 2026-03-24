@@ -1,32 +1,76 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { Head } from '@inertiajs/vue3'
+
+interface PersistedUser {
+  id: number
+  fullName: string | null
+  email: string
+  createdAt: string | null
+}
+
+const props = defineProps<{
+  users: PersistedUser[]
+}>()
+
+const users = computed(() => props.users ?? [])
+
+const getDisplayName = (user: PersistedUser) => {
+  if (user.fullName && user.fullName.trim().length > 0) return user.fullName
+  return user.email.split('@')[0]
+}
+
+const formatDate = (value: string | null) => {
+  if (!value) return '-'
+  return new Intl.DateTimeFormat('fr-FR', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  }).format(new Date(value))
+}
 </script>
 
 <template>
-  <Head title="Homepage" />
+  <Head title="Dashboard" />
 
-  <div class="hero">
-    <h1>It works — welcome to the power of a full-stack Vue app</h1>
-    <p>
-      Powered by Inertia and Vue, this setup blends server-driven routing with rich client-side
-      interactivity — seamless, fast, and cohesive.
-    </p>
-  </div>
+  <div class="section-stack">
+    <section class="surface hero-card">
+      <p class="eyebrow">Donnees persistees</p>
+      <h2>Utilisateurs enregistres en base de donnees</h2>
+      <p>
+        Cette section affiche uniquement les donnees venant de la table <strong>users</strong>.
+      </p>
+    </section>
 
-  <div class="cards">
-    <a href="https://insiders.adonisjs.com/docs/v7-alpha/introduction" target="_blank">
-      <h3>Official Docs &nbsp;›</h3>
-      <p>Comprehensive reference for building with AdonisJS</p>
-    </a>
+    <section class="surface data-card">
+      <div class="data-header">
+        <h3>Table users</h3>
+        <span class="data-count">{{ users.length }} enregistrements</span>
+      </div>
 
-    <a href="https://adocasts.com/" target="_blank">
-      <h3>Adocasts &nbsp;›</h3>
-      <p>Guided video tutorials for everyday development</p>
-    </a>
+      <div v-if="users.length === 0" class="data-empty">
+        Aucune donnee persistante trouvee pour le moment.
+      </div>
 
-    <a href="https://discord.gg/vDcEjq6" target="_blank">
-      <h3>Discord &nbsp;›</h3>
-      <p>Connect with developers building with AdonisJS every day</p>
-    </a>
+      <div v-else class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nom</th>
+              <th>Email</th>
+              <th>Cree le</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="user in users" :key="user.id">
+              <td>#{{ user.id }}</td>
+              <td>{{ getDisplayName(user) }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ formatDate(user.createdAt) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </div>
 </template>

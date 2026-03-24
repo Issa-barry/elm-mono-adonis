@@ -8,10 +8,24 @@
 */
 
 import { middleware } from '#start/kernel'
+import User from '#models/user'
 import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
 
-router.on('/').renderInertia('home', {}).as('home')
+router
+  .get('/', async ({ inertia }) => {
+    const users = await User.query().orderBy('createdAt', 'desc').limit(20)
+
+    return inertia.render('home', {
+      users: users.map((user) => ({
+        id: user.id,
+        fullName: user.fullName,
+        email: user.email,
+        createdAt: user.createdAt?.toISO() ?? null,
+      })),
+    })
+  })
+  .as('home')
 
 router
   .group(() => {
