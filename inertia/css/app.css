@@ -1,20 +1,14 @@
 :root {
-  --bg-canvas: #f3f7f4;
+  --bg-canvas: #f4f4f5;
   --bg-surface: #ffffff;
-  --bg-sidebar: #11261c;
-  --text-strong: #13291f;
-  --text-body: #2a4b3a;
-  --text-muted: #628272;
-  --line: #d7e4db;
-  --accent: #208f58;
-  --accent-dark: #186c43;
-  --accent-soft: #e9f6ee;
-  --danger: #c81e1e;
-  --success: #0f9f5f;
-  --radius-lg: 18px;
-  --radius-md: 12px;
-  --radius-sm: 10px;
-  --shadow-soft: 0 14px 35px rgba(17, 38, 28, 0.08);
+  --text-strong: #18181b;
+  --text-body: #3f3f46;
+  --text-muted: #71717a;
+  --line: #e4e4e7;
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
+  --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.06);
 }
 
 * {
@@ -29,9 +23,9 @@ body {
 }
 
 body {
-  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
-  background: radial-gradient(circle at top right, #e9f3ec 0%, var(--bg-canvas) 40%, #edf3ef 100%);
+  background: var(--bg-canvas);
   color: var(--text-body);
   font-size: 16px;
   line-height: 1.5;
@@ -60,6 +54,13 @@ h6 {
 .app-shell {
   min-height: 100vh;
   display: flex;
+  background: var(--bg-canvas);
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
 }
 
 .sidebar {

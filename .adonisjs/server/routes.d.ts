@@ -5,6 +5,13 @@ type ParamValue = string | number | bigint | boolean
 export type ScannedRoutes = {
   ALL: {
     'home': { paramsTuple?: []; params?: {} }
+    'produits.index': { paramsTuple?: []; params?: {} }
+    'produits.store': { paramsTuple?: []; params?: {} }
+    'produits.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'produits.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'produits.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'produits.changeStatut': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'produits.updateStock': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'new_account.create': { paramsTuple?: []; params?: {} }
     'new_account.store': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
@@ -13,18 +20,33 @@ export type ScannedRoutes = {
   }
   GET: {
     'home': { paramsTuple?: []; params?: {} }
+    'produits.index': { paramsTuple?: []; params?: {} }
+    'produits.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'new_account.create': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'home': { paramsTuple?: []; params?: {} }
+    'produits.index': { paramsTuple?: []; params?: {} }
+    'produits.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'new_account.create': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
   }
   POST: {
+    'produits.store': { paramsTuple?: []; params?: {} }
     'new_account.store': { paramsTuple?: []; params?: {} }
     'session.store': { paramsTuple?: []; params?: {} }
     'session.destroy': { paramsTuple?: []; params?: {} }
+  }
+  PUT: {
+    'produits.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+  }
+  DELETE: {
+    'produits.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+  }
+  PATCH: {
+    'produits.changeStatut': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'produits.updateStock': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

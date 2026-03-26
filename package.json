@@ -18,6 +18,7 @@
   },
   "imports": {
     "#controllers/*": "./app/controllers/*.js",
+    "#enums/*": "./app/enums/*.js",
     "#exceptions/*": "./app/exceptions/*.js",
     "#models/*": "./app/models/*.js",
     "#mails/*": "./app/mails/*.js",
@@ -69,11 +70,14 @@
     "@adonisjs/static": "^2.0.0",
     "@adonisjs/vite": "^5.1.0",
     "@inertiajs/vue3": "^2.3.17",
+    "@primevue/themes": "^4.5.4",
     "@tuyau/core": "^1.0.0",
     "@vinejs/vine": "^4.3.0",
     "better-sqlite3": "^12.6.2",
     "edge.js": "^6.5.0",
     "luxon": "^3.7.2",
+    "primeicons": "^7.0.0",
+    "primevue": "^4.5.4",
     "reflect-metadata": "^0.2.2",
     "vue": "^3.5.29",
     "vue-sonner": "^2.0.9"

@@ -1,5 +1,8 @@
 import './css/app.css'
 import 'vue-sonner/style.css'
+import 'primeicons/primeicons.css'
+import PrimeVue from 'primevue/config'
+import Aura from '@primevue/themes/aura'
 import { client } from '~/client'
 import Layout from '~/layouts/default.vue'
 import { createInertiaApp } from '@inertiajs/vue3'
@@ -21,6 +24,7 @@ createInertiaApp({
   setup({ el, App, props, plugin }) {
     createApp({ render: () => h(TuyauProvider, { client }, { default: () => h(App, props) }) })
       .use(plugin)
+      .use(PrimeVue, { theme: { preset: Aura } })
       .mount(el)
   },
   progress: {

@@ -8,24 +8,32 @@
 */
 
 import { middleware } from '#start/kernel'
-import User from '#models/user'
 import { controllers } from '#generated/controllers'
+import ProduitsController from '#controllers/produits_controller'
 import router from '@adonisjs/core/services/router'
 
 router
   .get('/', async ({ inertia }) => {
-    const users = await User.query().orderBy('createdAt', 'desc').limit(20)
-
-    return inertia.render('home', {
-      users: users.map((user) => ({
-        id: user.id,
-        fullName: user.fullName,
-        email: user.email,
-        createdAt: user.createdAt?.toISO() ?? null,
-      })),
-    })
+    return inertia.render('home', {})
   })
   .as('home')
+
+// Produits
+router
+  .group(() => {
+    router.get('/produits', [ProduitsController, 'index']).as('produits.index')
+    router.post('/produits', [ProduitsController, 'store']).as('produits.store')
+    router.get('/produits/:id', [ProduitsController, 'show']).as('produits.show')
+    router.put('/produits/:id', [ProduitsController, 'update']).as('produits.update')
+    router.delete('/produits/:id', [ProduitsController, 'destroy']).as('produits.destroy')
+    router
+      .patch('/produits/:id/statut', [ProduitsController, 'changeStatut'])
+      .as('produits.changeStatut')
+    router
+      .patch('/produits/:id/stock', [ProduitsController, 'updateStock'])
+      .as('produits.updateStock')
+  })
+  .use(middleware.auth())
 
 router
   .group(() => {

@@ -19,6 +19,90 @@ export interface Registry {
       errorResponse: unknown
     }
   }
+  'produits.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/produits'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: unknown
+      errorResponse: unknown
+    }
+  }
+  'produits.store': {
+    methods: ["POST"]
+    pattern: '/produits'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: unknown
+      errorResponse: unknown
+    }
+  }
+  'produits.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/produits/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: unknown
+      errorResponse: unknown
+    }
+  }
+  'produits.update': {
+    methods: ["PUT"]
+    pattern: '/produits/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: unknown
+      errorResponse: unknown
+    }
+  }
+  'produits.destroy': {
+    methods: ["DELETE"]
+    pattern: '/produits/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: unknown
+      errorResponse: unknown
+    }
+  }
+  'produits.changeStatut': {
+    methods: ["PATCH"]
+    pattern: '/produits/:id/statut'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: unknown
+      errorResponse: unknown
+    }
+  }
+  'produits.updateStock': {
+    methods: ["PATCH"]
+    pattern: '/produits/:id/stock'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: unknown
+      errorResponse: unknown
+    }
+  }
   'new_account.create': {
     methods: ["GET","HEAD"]
     pattern: '/signup'
